@@ -44,9 +44,11 @@ nav{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
 .tab{padding:9px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;text-align:center;transition:.2s}
 .tab.on{background:var(--act);color:var(--act-ink);border-color:var(--act)}
 .stage{grid-area:c;grid-column:2;grid-row:1/3;position:relative;align-self:end;margin:0 12px}
-.stage svg{width:100%;height:auto;max-height:calc(100vh - 320px);margin:0 auto;display:block;overflow:visible}
-.stage .car{--car:#e4e6ec;transition:--car .3s}
-.stage path.body{transition:fill .35s}
+.stage{display:flex;align-items:flex-end;justify-content:center;padding:0 clamp(8px,2vw,32px) 8px}
+.stage::before{content:"";position:absolute;inset:18% 6% 0;border-radius:50%;background:radial-gradient(closest-side,var(--glow,transparent),transparent);opacity:.4;transition:background .35s;z-index:0}
+.stage .rings{position:absolute;top:2%;right:0;width:76%;height:auto;z-index:0;pointer-events:none}
+.carimg{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:calc(100vh - 320px);object-fit:contain;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.carimg{mix-blend-mode:normal;border-radius:20px}}
 .panel{grid-area:p;grid-row:1/3;align-self:start;display:flex;flex-direction:column;gap:8px;z-index:2;transition:opacity .25s}
 .panel.off{opacity:.15}
 .pcard{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -95,7 +97,7 @@ nav{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
 @media (max-width:600px){
   .cards{grid-template-columns:1fr 1fr;overflow:visible}.fc:last-child{grid-column:1/-1}
   .fc .lab{font-size:17px}.fc .big{font-size:22px}.seatbox{width:64px}
-  .stage svg{width:115%;max-width:none;margin-left:-7.5%}
+  .stage .rings{width:92%}.carimg{max-height:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -127,39 +129,8 @@ nav{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
     </div>
 
     <div class="stage">
-      <svg viewBox="0 0 620 250" role="img" aria-label="Side view of an Audi RS 6 Performance wagon">
-        <defs>
-          <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3f4a"/><stop offset="1" stop-color="#15171c"/></linearGradient>
-          <radialGradient id="rim"><stop offset="0" stop-color="#9a9ea8"/><stop offset="1" stop-color="#3a3d45"/></radialGradient>
-          <path id="bp" d="M36,168 L34,128 Q40,114 72,106 L118,70 Q128,60 150,58 L338,52 Q358,52 372,64 L428,108 Q452,112 486,116 L542,128 Q574,136 580,152 L582,172 Z"/>
-          <clipPath id="cl"><rect x="0" y="0" width="620" height="172"/></clipPath>
-          <g id="wh">
-            <circle r="42" fill="#17181b"/><circle r="31" fill="url(#rim)"/>
-            <g stroke="#1d1f24" stroke-width="7" stroke-linecap="round"><path d="M0,-27V27M-27,0H27M-19,-19L19,19M-19,19L19,-19"/></g>
-            <circle r="9" fill="#2a2c32"/><circle r="31" fill="none" stroke="#c6c9d1" stroke-width="2" opacity=".6"/>
-          </g>
-        </defs>
-        <g stroke="var(--ring)" stroke-width="15" fill="none" opacity=".95"><circle cx="330" cy="62" r="60"/><circle cx="410" cy="62" r="60"/><circle cx="490" cy="62" r="60"/><circle cx="570" cy="62" r="60"/></g>
-        <ellipse cx="310" cy="206" rx="285" ry="12" fill="var(--shadow)" opacity=".55" style="filter:blur(6px)"/>
-        <g class="car">
-          <use href="#bp" class="bodyuse" fill="none"/>
-          <path class="body" id="body" d="M36,168 L34,128 Q40,114 72,106 L118,70 Q128,60 150,58 L338,52 Q358,52 372,64 L428,108 Q452,112 486,116 L542,128 Q574,136 580,152 L582,172 Z" fill="var(--car)"/>
-          <use href="#bp" fill="url(#sh)"/>
-          <g clip-path="url(#cl)" fill="#1a1b20"><circle cx="140" cy="164" r="48"/><circle cx="490" cy="164" r="48"/></g>
-          <path d="M140,72 L212,66 L212,110 L92,110 Z" fill="url(#gl)"/>
-          <path d="M220,65 L336,60 Q348,60 356,68 L406,110 L220,110 Z" fill="url(#gl)"/>
-          <path d="M44,134 L560,142" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
-          <path d="M216,66 V152M360,64 V150" stroke="#000" stroke-opacity=".16" stroke-width="1.6"/>
-          <rect x="240" y="120" width="26" height="4" rx="2" fill="#000" fill-opacity=".28"/><rect x="384" y="124" width="26" height="4" rx="2" fill="#000" fill-opacity=".28"/>
-          <path d="M424,112 l22,-4 l4,10 l-24,2z" fill="var(--car)"/><path d="M424,112 l22,-4 l4,10 l-24,2z" fill="#000" fill-opacity=".25"/>
-          <path d="M552,132 q20,2 26,10 l-26,2z" fill="#20222a"/><path d="M548,134 l26,2" stroke="#fff" stroke-width="2" opacity=".7"/>
-          <path d="M556,158 h22 v8 h-22z" fill="#1b1c21"/>
-          <path d="M36,128 q-4,6 -2,18 l12,0 l-4,-18z" fill="#c4262e"/>
-          <rect x="36" y="156" width="40" height="8" rx="3" fill="#1b1c21"/>
-        </g>
-        <use href="#wh" x="140" y="164" id="w1"/><use href="#wh" x="490" y="164"/>
-      </svg>
+      <svg class="rings" viewBox="260 -10 380 144" aria-hidden="true"><g stroke="var(--ring)" stroke-width="15" fill="none"><circle cx="330" cy="62" r="60"/><circle cx="410" cy="62" r="60"/><circle cx="490" cy="62" r="60"/><circle cx="570" cy="62" r="60"/></g></svg>
+      <img class="carimg" src="https://t3.ftcdn.net/jpg/21/57/40/60/360_F_2157406097_xeqHC1gPOHefYyexBkUl3o9CE7RMcV8T.jpg" alt="Audi RS 6 Performance wagon" decoding="async">
     </div>
 
     <aside class="panel" id="panel">
@@ -212,7 +183,7 @@ $("#pills").addEventListener("click",e=>{const t=e.target.closest(".pill");if(!t
   $$(".pill").forEach(x=>x.classList.toggle("on",x===t))});
 $("#sw").addEventListener("click",e=>{const s=e.target.closest(".sw");if(!s)return;
   $$(".sw").forEach(x=>x.setAttribute("aria-pressed",x===s));
-  $("#body").setAttribute("fill",s.dataset.c)});
+  $(".stage").style.setProperty("--glow",s.dataset.c)});
 $("#infoBtn").addEventListener("click",()=>$("#panel").classList.toggle("off"));
 const cards=$("#cards");
 $("#next").onclick=()=>cards.scrollBy({left:230});$("#prev").onclick=()=>cards.scrollBy({left:-230});
