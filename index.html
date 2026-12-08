@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AMMO Car Sell Centre – Audi RS 6 Performance</title>
+<meta name="claude:search" content="Car details page for an Audi RS 6 Performance wagon from a fictional dealership called AMMO. Shows a side view of the car with selectable paint colours, feature tabs, a quattro drivetrain panel and spec cards for engine, power and acceleration. Light, rounded dashboard-style car showroom UI.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --page:#e8eaef;--card:#fff;--soft:#f3f5fa;--line:#e3e6ee;--ink:#0d0d10;--mute:#9ba1af;
+  --act:#2b2b2e;--act-ink:#fff;--ring:#eef0f5;--glass:#2a2d35;--shadow:rgba(0,0,0,.28);
+  --car:#e4e6ec;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#0b0c0f;--card:#15171b;--soft:#1e2026;--line:#2b2e36;--ink:#f3f4f7;--mute:#7d8392;
+  --act:#f3f4f7;--act-ink:#0d0d10;--ring:#1f2229;--glass:#14161b;--shadow:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--page:#0b0c0f;--card:#15171b;--soft:#1e2026;--line:#2b2e36;--ink:#f3f4f7;--mute:#7d8392;
+  --act:#f3f4f7;--act-ink:#0d0d10;--ring:#1f2229;--glass:#14161b;--shadow:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--card);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:0;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.frame{width:100%;min-height:100vh;display:flex;flex-direction:column;padding:10px clamp(20px,4vw,72px) 28px;overflow:hidden}
+/* nav */
+nav{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.logo{font-weight:800;font-size:23px;letter-spacing:.5px;line-height:.95;margin-right:8px}
+.logo small{display:block;font-size:9.5px;font-weight:700;letter-spacing:0}
+.ib{width:36px;height:36px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pills{display:flex;gap:10px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.pill{padding:10px 22px;border-radius:14px;border:1px solid var(--line);background:var(--soft);font-weight:600;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}
+.pill.on{background:var(--act);color:var(--act-ink);border-color:var(--act)}
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:160px 1fr 320px;grid-template-areas:"t c p" "b c p";min-height:400px;margin-top:6px;flex:1}
+.title{grid-area:t;grid-column:1/3;z-index:2;padding-top:10px}
+.title h1{font-size:clamp(44px,4vw,64px);font-weight:800;letter-spacing:-1px;display:inline-block;line-height:1}
+.title .info{display:inline-grid;vertical-align:top;margin:6px 0 0 14px;width:32px;height:32px;font-size:13px;font-weight:700}
+.title h2{font-size:clamp(22px,2vw,32px);font-weight:600;color:var(--mute);margin-top:4px;letter-spacing:.2px}
+.tabs{grid-area:b;align-self:center;display:flex;flex-direction:column;gap:10px;z-index:2;margin-top:30px}
+.tab{padding:9px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;text-align:center;transition:.2s}
+.tab.on{background:var(--act);color:var(--act-ink);border-color:var(--act)}
+.stage{grid-area:c;grid-column:2;grid-row:1/3;position:relative;align-self:end;margin:0 12px}
+.stage svg{width:100%;height:auto;max-height:calc(100vh - 320px);margin:0 auto;display:block;overflow:visible}
+.stage .car{--car:#e4e6ec;transition:--car .3s}
+.stage path.body{transition:fill .35s}
+.panel{grid-area:p;grid-row:1/3;align-self:start;display:flex;flex-direction:column;gap:8px;z-index:2;transition:opacity .25s}
+.panel.off{opacity:.15}
+.pcard{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.phead{display:flex;align-items:center;gap:10px;background:var(--act);color:var(--act-ink);padding:12px 14px;font-size:12px;font-weight:600}
+.phead .ic{width:22px;height:22px;border-radius:50%;background:rgba(128,128,140,.35);display:grid;place-items:center;font-size:10px}
+.pbody{padding:12px 14px 14px;font-size:10.5px;line-height:1.5;font-weight:500}
+.pkg{display:flex;align-items:center;gap:10px;padding:14px;font-size:11px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:18px}
+.pkg .ic{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none}
+/* bottom */
+.bar{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px;font-weight:700;font-size:15px}
+.bar .left{display:flex;align-items:center;gap:14px;padding-left:2px}
+.swatches{display:flex;align-items:center;gap:10px}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);position:relative}
+.sw[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ink)}
+.row{display:flex;gap:14px;align-items:stretch}
+.arrows{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.arrows .ib{width:30px;height:30px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+.fc{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px 14px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.fc .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fc .lab{font-size:20px;font-weight:700;color:var(--mute);margin-left:auto}
+.fc .ico{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mute);flex:none;display:grid;place-items:center;font-size:9px;color:var(--mute)}
+.fc .big{font-size:25px;font-weight:700;margin-left:auto;display:flex;gap:6px;align-items:baseline}
+.fc .big small{font-size:14px;font-weight:600}
+.fc p{font-size:15px;font-weight:700;line-height:1.2}
+.fc .sub{font-size:11px;font-weight:600;color:var(--mute)}
+.fc .l{font-size:12px;font-weight:600;color:var(--mute)}
+.fc.dark .in{background:var(--act);color:var(--act-ink);border-radius:12px;padding:8px 12px}
+.fc.dark .in b{font-size:18px;display:block;line-height:1.1}.fc.dark .in span{font-size:9px;font-weight:600;opacity:.75}
+.seatbox{position:absolute;right:8px;top:8px;bottom:8px;width:76px;border-radius:12px;background:var(--glass);display:grid;place-items:center}
+.seatbox svg{width:46px;fill:#8a8f9c}
+.acc{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.acc b{font-size:34px;font-weight:700;letter-spacing:-1px}.acc span{font-size:13px;font-weight:600}.acc em{font-style:normal;font-size:10px;font-weight:600;margin-left:auto}
+@media (max-width:900px){
+  .frame{padding:8px 16px 24px}
+  nav{flex-wrap:wrap;gap:8px;padding-top:8px}.logo{font-size:20px;margin-right:auto}.hide-s{display:none}
+  .pills{order:3;width:100%;margin:6px 0 0}.pill{padding:9px 16px;flex:none}
+  .hero{display:flex;flex-direction:column;flex:none;min-height:0;margin-top:4px}
+  .title{order:0;padding-top:4px}.title h1{font-size:38px}.title h2{font-size:21px}
+  .stage{order:1;margin:6px -6px 4px;align-self:stretch}
+  .tabs{order:2;flex-direction:row;margin:0;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}.tab{white-space:nowrap;padding:9px 16px;flex:none}
+  .panel{order:3;margin-top:10px}
+  .bar{flex-wrap:wrap;gap:12px}
+  .arrows{display:none}.cards{grid-template-columns:repeat(5,210px);scroll-snap-type:x mandatory}.fc{scroll-snap-align:start}
+}
+@media (max-width:600px){
+  .cards{grid-template-columns:1fr 1fr;overflow:visible}.fc:last-child{grid-column:1/-1}
+  .fc .lab{font-size:17px}.fc .big{font-size:22px}.seatbox{width:64px}
+  .stage svg{width:115%;max-width:none;margin-left:-7.5%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="frame">
+  
+
+  <nav>
+    <div class="logo">AMMO.<small>car sell centre</small></div>
+    <button class="ib hide-s" aria-label="Saved cars"><svg viewBox="0 0 16 16"><path d="M4 2h8v12l-4-3-4 3z"/></svg></button>
+    <button class="ib" aria-label="Search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></button>
+    <div class="pills" id="pills">
+      <button class="pill on">Models</button><button class="pill">Services</button><button class="pill">Experience</button>
+      <button class="pill">Shop</button><button class="pill">Purchase</button><button class="pill">Configure</button>
+    </div>
+    <button class="ib" aria-label="Chat"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3 3v-3H2z"/></svg></button>
+    <button class="ib" aria-label="Menu"><svg viewBox="0 0 16 16"><path d="M3 5h10M3 11h10"/></svg></button>
+  </nav>
+
+  <section class="hero">
+    <div class="title">
+      <h1>Audi</h1><button class="ib info" id="infoBtn" aria-label="Toggle details panel">i</button>
+      <h2>RS 6 Performance</h2>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab">Performance</button><button class="tab on">Design</button><button class="tab">Safety</button>
+      <button class="tab">Luxury</button><button class="tab">Multimedia</button>
+    </div>
+
+    <div class="stage">
+      <svg viewBox="0 0 620 250" role="img" aria-label="Side view of an Audi RS 6 Performance wagon">
+        <defs>
+          <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3f4a"/><stop offset="1" stop-color="#15171c"/></linearGradient>
+          <radialGradient id="rim"><stop offset="0" stop-color="#9a9ea8"/><stop offset="1" stop-color="#3a3d45"/></radialGradient>
+          <path id="bp" d="M36,168 L34,128 Q40,114 72,106 L118,70 Q128,60 150,58 L338,52 Q358,52 372,64 L428,108 Q452,112 486,116 L542,128 Q574,136 580,152 L582,172 Z"/>
+          <clipPath id="cl"><rect x="0" y="0" width="620" height="172"/></clipPath>
+          <g id="wh">
+            <circle r="42" fill="#17181b"/><circle r="31" fill="url(#rim)"/>
+            <g stroke="#1d1f24" stroke-width="7" stroke-linecap="round"><path d="M0,-27V27M-27,0H27M-19,-19L19,19M-19,19L19,-19"/></g>
+            <circle r="9" fill="#2a2c32"/><circle r="31" fill="none" stroke="#c6c9d1" stroke-width="2" opacity=".6"/>
+          </g>
+        </defs>
+        <g stroke="var(--ring)" stroke-width="15" fill="none" opacity=".95"><circle cx="330" cy="62" r="60"/><circle cx="410" cy="62" r="60"/><circle cx="490" cy="62" r="60"/><circle cx="570" cy="62" r="60"/></g>
+        <ellipse cx="310" cy="206" rx="285" ry="12" fill="var(--shadow)" opacity=".55" style="filter:blur(6px)"/>
+        <g class="car">
+          <use href="#bp" class="bodyuse" fill="none"/>
+          <path class="body" id="body" d="M36,168 L34,128 Q40,114 72,106 L118,70 Q128,60 150,58 L338,52 Q358,52 372,64 L428,108 Q452,112 486,116 L542,128 Q574,136 580,152 L582,172 Z" fill="var(--car)"/>
+          <use href="#bp" fill="url(#sh)"/>
+          <g clip-path="url(#cl)" fill="#1a1b20"><circle cx="140" cy="164" r="48"/><circle cx="490" cy="164" r="48"/></g>
+          <path d="M140,72 L212,66 L212,110 L92,110 Z" fill="url(#gl)"/>
+          <path d="M220,65 L336,60 Q348,60 356,68 L406,110 L220,110 Z" fill="url(#gl)"/>
+          <path d="M44,134 L560,142" stroke="#000" stroke-opacity=".14" stroke-width="2"/>
+          <path d="M216,66 V152M360,64 V150" stroke="#000" stroke-opacity=".16" stroke-width="1.6"/>
+          <rect x="240" y="120" width="26" height="4" rx="2" fill="#000" fill-opacity=".28"/><rect x="384" y="124" width="26" height="4" rx="2" fill="#000" fill-opacity=".28"/>
+          <path d="M424,112 l22,-4 l4,10 l-24,2z" fill="var(--car)"/><path d="M424,112 l22,-4 l4,10 l-24,2z" fill="#000" fill-opacity=".25"/>
+          <path d="M552,132 q20,2 26,10 l-26,2z" fill="#20222a"/><path d="M548,134 l26,2" stroke="#fff" stroke-width="2" opacity=".7"/>
+          <path d="M556,158 h22 v8 h-22z" fill="#1b1c21"/>
+          <path d="M36,128 q-4,6 -2,18 l12,0 l-4,-18z" fill="#c4262e"/>
+          <rect x="36" y="156" width="40" height="8" rx="3" fill="#1b1c21"/>
+        </g>
+        <use href="#wh" x="140" y="164" id="w1"/><use href="#wh" x="490" y="164"/>
+      </svg>
+    </div>
+
+    <aside class="panel" id="panel">
+      <div class="pcard"><div class="phead"><span class="ic">★</span><span id="pt">quattro® Permanent AWD</span></div>
+        <div class="pbody" id="pb"></div></div>
+      <div class="pkg"><span class="ic"></span><span id="pk">RS Dynamic Package</span></div>
+    </aside>
+  </section>
+
+  <div class="bar">
+    <div class="left">Feature Highlights <button class="ib" style="width:26px;height:26px;font-size:11px;font-weight:700" aria-label="About features">i</button></div>
+    <div class="swatches" id="sw">Colours&nbsp;
+      <button class="sw" data-c="#14d63a" style="background:#14d63a" aria-label="Green" aria-pressed="false"></button>
+      <button class="sw" data-c="#e4e6ec" style="background:#f6f6f8" aria-label="White" aria-pressed="true"></button>
+      <button class="sw" data-c="#e0141c" style="background:#e0141c" aria-label="Red" aria-pressed="false"></button>
+      <button class="sw" data-c="#1450e0" style="background:#1450e0" aria-label="Blue" aria-pressed="false"></button>
+      <button class="sw" data-c="#17181b" style="background:#17181b" aria-label="Black" aria-pressed="false"></button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="arrows">
+      <button class="ib" id="prev" aria-label="Previous"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+      <button class="ib" id="next" aria-label="Next"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    </div>
+    <div class="cards" id="cards">
+      <div class="fc"><div class="h"><span class="ico">◔</span></div><div><span class="l">Passenger</span><p style="font-size:18px">capacity</p></div>
+        <div class="seatbox"><svg viewBox="0 0 40 50"><path d="M12 2h16q5 0 6 6l2 24q0 5-5 5H9q-5 0-5-5l2-24q1-6 6-6zM8 40h24v8H8z"/></svg></div></div>
+      <div class="fc"><div class="h"><span class="ico">⚙</span><span class="lab">Engine</span></div><p>4.0 L TFSI<br>twin-turbo V8</p></div>
+      <div class="fc"><div class="h"><span class="ico">◉</span><span class="big"><span id="hp">621</span><small>hp</small></span></div><div><span class="l">Power</span> <p style="display:inline;font-size:13px">~6000 rpm</p></div></div>
+      <div class="fc dark"><div class="h"><span class="ico">◎</span><span class="lab">Drivetrain</span></div><div class="in"><b>quattro</b><span>all-wheel drive system</span></div></div>
+      <div class="fc"><div class="h"><span class="ico">◷</span><span class="lab">Acceleration</span></div><div class="acc"><b id="acc">3.4</b><span>sec</span><em>0~100 km/h</em></div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const info={
+  Performance:["Launch Control","The 4.0 L twin-turbo V8 with mild-hybrid assistance delivers 621 hp, reaching 0–100 km/h in 3.4 seconds with a firm, immediate response through the whole rev range.","RS Sport Exhaust"],
+  Design:["quattro® Permanent AWD","The quattro® all-wheel-drive system is engineered to deliver excellent traction and stability in all conditions. It constantly monitors wheel speeds, throttle position and steering input, distributing torque front-to-rear for optimal grip — enhancing both dynamic driving and confidence in poor weather.","RS Dynamic Package"],
+  Safety:["Assist Package","Adaptive cruise control, lane assist, 360° cameras and collision-avoidance braking work together to help you stay aware of traffic, pedestrians and blind spots.","Safety Plus Package"],
+  Luxury:["Valcona Leather Interior","Sport seats with diamond stitching, heating and ventilation, four-zone climate control and ambient lighting create a quiet, premium cabin for every passenger.","Executive Package"],
+  Multimedia:["MMI Touch Display","Dual touchscreens, a virtual cockpit, wireless smartphone integration and a 19-speaker Bang & Olufsen 3D sound system keep the cabin connected.","Technology Package"]
+};
+function show(k){const[a,b,c]=info[k];$("#pt").textContent=a;$("#pb").textContent=b;$("#pk").textContent=c}
+$("#tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;
+  $$(".tab").forEach(x=>x.classList.toggle("on",x===t));show(t.textContent)});
+$("#pills").addEventListener("click",e=>{const t=e.target.closest(".pill");if(!t)return;
+  $$(".pill").forEach(x=>x.classList.toggle("on",x===t))});
+$("#sw").addEventListener("click",e=>{const s=e.target.closest(".sw");if(!s)return;
+  $$(".sw").forEach(x=>x.setAttribute("aria-pressed",x===s));
+  $("#body").setAttribute("fill",s.dataset.c)});
+$("#infoBtn").addEventListener("click",()=>$("#panel").classList.toggle("off"));
+const cards=$("#cards");
+$("#next").onclick=()=>cards.scrollBy({left:230});$("#prev").onclick=()=>cards.scrollBy({left:-230});
+show("Design");
+function count(el,to,dec,ms){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/ms,1);
+  el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0)}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){count($("#hp"),621,0,1400);count($("#acc"),3.4,1,1400)}
+</script>
+</body>
+</html>
